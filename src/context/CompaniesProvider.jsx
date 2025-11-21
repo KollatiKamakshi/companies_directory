@@ -3,16 +3,16 @@ import { CompaniesContext } from "./CompaniesContext";
 
 export default function CompaniesProvider({ children }) {
   const [companies, setCompanies] = useState([]);
-  const [loading, setLoading] = useState(true); // initialize as true
+  const [loading, setLoading] = useState(true); 
   const [error, setError] = useState(null);
-
   const [search, setSearch] = useState("");
   const [industry, setIndustry] = useState("All");
   const [location, setLocation] = useState("All");
+
+  const [sortField, setSortField] = useState("name"); 
   const [sortOrder, setSortOrder] = useState("asc");
 
   useEffect(() => {
-    // fetch asynchronously, do not call setState synchronously outside promises
     const fetchCompanies = async () => {
       try {
         const res = await fetch("/companies.json");
@@ -30,11 +30,16 @@ export default function CompaniesProvider({ children }) {
     fetchCompanies();
   }, []);
 
-  
-  const industries = useMemo(() => ["All", ...new Set(companies.map((c) => c.industry))], [companies]);
-  const locations = useMemo(() => ["All", ...new Set(companies.map((c) => c.location))], [companies]);
+  const industries = useMemo(
+    () => ["All", ...new Set(companies.map((c) => c.industry))],
+    [companies]
+  );
 
- 
+  const locations = useMemo(
+    () => ["All", ...new Set(companies.map((c) => c.location))],
+    [companies]
+  );
+
   const filtered = useMemo(() => {
     let result = companies;
 
@@ -48,11 +53,23 @@ export default function CompaniesProvider({ children }) {
       result = result.filter((c) => c.location === location);
     }
 
-    if (sortOrder === "asc") result = [...result].sort((a, b) => a.name.localeCompare(b.name));
-    else if (sortOrder === "desc") result = [...result].sort((a, b) => b.name.localeCompare(a.name));
+    result = [...result].sort((a, b) => {
+      let aValue = a[sortField];
+      let bValue = b[sortField];
+
+      if (sortField === "employees") {
+        aValue = Number(aValue);
+        bValue = Number(bValue);
+        return sortOrder === "asc" ? aValue - bValue : bValue - aValue;
+      }
+
+      return sortOrder === "asc"
+        ? aValue.localeCompare(bValue)
+        : bValue.localeCompare(aValue);
+    });
 
     return result;
-  }, [companies, search, industry, location, sortOrder]);
+  }, [companies, search, industry, location, sortField, sortOrder]);
 
   return (
     <CompaniesContext.Provider
@@ -65,8 +82,12 @@ export default function CompaniesProvider({ children }) {
         setIndustry,
         location,
         setLocation,
+
+        sortField,
         sortOrder,
+        setSortField,
         setSortOrder,
+
         industries,
         locations,
         loading,

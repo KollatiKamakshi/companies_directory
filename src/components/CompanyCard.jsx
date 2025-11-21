@@ -1,20 +1,27 @@
-// src/components/CompanyCard.jsx
-import React from 'react';
+// eslint-disable-next-line no-unused-vars
+import { motion } from "framer-motion";
 
 export default function CompanyCard({ company }) {
   return (
-    <div className="bg-white rounded-lg shadow-md border border-gray-200 p-5 hover:shadow-lg transition">
-      <h3 className="font-bold text-lg text-gray-800">{company.name}</h3>
-      <p className="text-gray-500 mt-1 text-sm">{company.industry} • {company.location}</p>
-      <p className="mt-2 text-gray-700 text-sm">Employees: <span className="font-medium">{company.employees}</span></p>
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.95 }}
+      transition={{ duration: 0.3 }}
+      className="p-4 bg-white shadow-md rounded-lg border hover:shadow-lg transition"
+    >
+      <h2 className="text-xl font-bold text-gray-800">{company.name}</h2>
+      <p className="text-gray-600">{company.industry}</p>
+      <p className="text-gray-600">{company.location}</p>
+      <p className="text-gray-600">{company.employees} Employees</p>
       <a
         href={company.website}
         target="_blank"
         rel="noreferrer"
-        className="inline-block mt-3 text-blue-600 font-medium hover:text-blue-800 transition"
+        className="text-blue-600 hover:underline"
       >
         Visit Website
       </a>
-    </div>
+    </motion.div>
   );
 }

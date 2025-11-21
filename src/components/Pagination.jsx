@@ -1,4 +1,3 @@
-// src/components/Pagination.jsx
 import React from 'react';
 
 export default function Pagination({ total, pageSize, currentPage, setCurrentPage }) {

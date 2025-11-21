@@ -1,4 +1,3 @@
-// src/pages/Directory.jsx
 import React, { useMemo, useState } from 'react';
 import useCompanies from '../context/useCompanies';
 import Filters from '../components/Filters';

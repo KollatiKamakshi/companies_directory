@@ -1,4 +1,3 @@
-// src/components/Filters.jsx
 import React from 'react';
 import useCompanies from '../context/useCompanies';
 
@@ -43,8 +42,8 @@ export default function Filters({ pageSize, setPageSize }) {
             onChange={(e) => setSortOrder(e.target.value)}
             className="flex-1 p-3 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-400 transition"
           >
-            <option value="asc">Sort: Name A→Z</option>
-            <option value="desc">Sort: Name Z→A</option>
+            <option value="asc">Sort: Name A to Z</option>
+            <option value="desc">Sort: Name Z to A</option>
           </select>
 
           <select
